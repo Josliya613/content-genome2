@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content Genome · 内容基因组系统</title>
+
+
+
+<style>
+/* === Content Genome — Design System === */
+:root{
+  --bg:#0B0D0C;
+  --bg-soft:#11140F;
+  --panel:#161A14;
+  --panel-2:#1C2118;
+  --line:rgba(255,255,255,0.08);
+  --line-strong:rgba(255,255,255,0.16);
+  --ink:#F4EFE6;
+  --ink-dim:#9BA199;
+  --ink-faint:#6B7068;
+  --accent:#C4F25C;       /* 主色：电荧光绿 */
+  --accent-2:#7DD3FC;     /* 辅色：冰蓝 */
+  --warm:#F2A65A;
+  --rose:#F26B6B;
+  --violet:#B794F4;
+  --gradient: radial-gradient(1200px 600px at 10% -10%, rgba(196,242,92,0.18), transparent 60%),
+              radial-gradient(800px 500px at 90% 10%, rgba(125,211,252,0.12), transparent 60%);
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace;
+  --sans:"Inter","PingFang SC","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  --serif:"Source Serif Pro","Songti SC",ui-serif,Georgia,serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+body{background-image:var(--gradient);background-attachment:fixed;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+::selection{background:var(--accent);color:#0B0D0C}
+
+/* ====== Top Bar ====== */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 32px;
+  backdrop-filter:blur(14px);
+  background:rgba(11,13,12,0.72);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:13px;letter-spacing:.08em}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+.brand b{color:var(--ink);font-weight:600}
+.brand span{color:var(--ink-dim)}
+.topbar nav{display:flex;gap:6px}
+.topbar nav button{
+  font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+  color:var(--ink-dim);padding:8px 12px;border-radius:8px;
+  transition:.2s;
+}
+.topbar nav button:hover{color:var(--ink);background:var(--panel)}
+.topbar nav button.active{color:var(--accent);background:rgba(196,242,92,0.08)}
+.topbar .actions{display:flex;gap:10px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 14px;border-radius:10px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+  background:var(--panel);border:1px solid var(--line);
+  transition:.2s;
+}
+.btn:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:#0B0D0C;border-color:transparent}
+.btn.primary:hover{filter:brightness(1.08)}
+
+/* ====== Hero ====== */
+.hero{padding:72px 32px 32px;max-width:1480px;margin:0 auto}
+.hero .kicker{
+  font-family:var(--mono);font-size:11px;letter-spacing:.24em;
+  color:var(--accent);text-transform:uppercase;margin-bottom:20px;
+}
+.hero h1{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(40px,5.6vw,76px);line-height:1.05;letter-spacing:-.02em;
+  margin-bottom:18px;
+}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero .lede{font-size:18px;color:var(--ink-dim);max-width:760px;line-height:1.6}
+.hero .meta{
+  margin-top:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+}
+.hero .meta > div{background:var(--bg-soft);padding:18px 22px}
+.hero .meta .k{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--ink-faint);text-transform:uppercase}
+.hero .meta .v{font-family:var(--serif);font-size:28px;margin-top:6px}
+.hero .meta .s{font-size:12px;color:var(--ink-dim);margin-top:2px}
+
+/* ====== Section ====== */
+.section{max-width:1480px;margin:0 auto;padding:48px 32px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px;gap:24px}
+.section-head .title{display:flex;align-items:center;gap:14px}
+.section-head .num{
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--accent);
+  border:1px solid rgba(196,242,92,0.4);padding:4px 10px;border-radius:999px;
+}
+.section-head h2{font-family:var(--serif);font-size:34px;font-weight:500;letter-spacing:-.01em}
+.section-head .sub{color:var(--ink-dim);max-width:520px;font-size:14px;line-height:1.6}
+
+/* ====== Agent Pipeline ====== */
+.pipeline{
+  position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:14px;
+  padding:24px;border-radius:20px;background:var(--panel);border:1px solid var(--line);
+}
+.agent-card{
+  position:relative;padding:18px;border-radius:14px;
+  background:var(--panel-2);border:1px solid var(--line);
+  cursor:pointer;transition:.25s;min-height:160px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.agent-card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.agent-card.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 10px 40px -10px rgba(196,242,92,0.3)}
+.agent-card .ix{font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.16em}
+.agent-card h4{font-family:var(--serif);font-size:18px;margin-top:8px;font-weight:500}
+.agent-card .role{font-size:12px;color:var(--ink-dim);margin-top:6px;line-height:1.5}
+.agent-card .out{
+  margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;
+  color:var(--accent);text-transform:uppercase;
+}
+.agent-card .status{
+  position:absolute;top:14px;right:14px;width:8px;height:8px;border-radius:50%;
+  background:var(--ink-faint);
+}
+.agent-card.active .status{background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pulse 1.8s infinite}
+.agent-card.done .status{background:var(--accent-2)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.pipeline-controls{
+  margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:14px 20px;border-radius:14px;background:var(--bg-soft);border:1px solid var(--line);
+}
+.pipeline-controls .progress{
+  flex:1;height:6px;background:var(--panel-2);border-radius:999px;overflow:hidden;
+}
+.pipeline-controls .progress > div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .6s}
+.pipeline-controls .stage-label{font-family:var(--mono);font-size:11px;color:var(--ink-dim);letter-spacing:.1em;min-width:160px}
+
+/* ====== Detail Panels ====== */
+.detail-wrap{margin-top:22px;display:grid;grid-template-columns:1fr;gap:18px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  padding:28px;
+}
+.panel h3{font-family:var(--serif);font-size:22px;font-weight:500;margin-bottom:6px}
+.panel .desc{color:var(--ink-dim);font-size:13px;margin-bottom:22px}
+
+/* Repository table */
+.repo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.repo-card{
+  background:var(--panel-2);border:1px solid var(--line);border-radius:12px;
+  padding:14px;display:flex;flex-direction:column;gap:8px;
+  transition:.2s;cursor:pointer;
+}
+.repo-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.repo-card .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--ink-faint);letter-spacing:.06em}
+.repo-card .tt{font-size:14px;line-height:1.45;color:var(--ink)}
+.repo-card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,0.04);color:var(--ink-dim);border:1px solid var(--line)}
+.tag.hot{background:rgba(196,242,92,0.1);color:var(--accent);border-color:rgba(196,242,92,0.3)}
+.tag.cool{background:rgba(125,211,252,0.1);color:var(--accent-2);border-color:rgba(125,211,252,0.3)}
+.repo-card .stats{display:flex;gap:14px;font-family:var(--mono);font-size:11px;color:var(--ink-dim)}
+.repo-card .stats b{color:var(--ink);font-weight:500}
+
+/* Genome */
+.genome-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.dim-list{display:flex;flex-direction:column;gap:14px}
+.dim{
+  display:grid;grid-template-columns:140px 1fr 50px;gap:14px;align-items:center;
+}
+.dim .nm{font-size:13px;color:var(--ink)}
+.dim .bar{height:8px;background:var(--panel-2);border-radius:999px;overflow:hidden;position:relative}
+.dim .bar > div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width 1s}
+.dim .sc{font-family:var(--mono);font-size:13px;color:var(--accent);text-align:right}
+.dim .nt{grid-column:1/-1;font-size:11px;color:var(--ink-faint);margin-top:-6px;padding-left:140px}
+
+.themes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.theme-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 14px;border-radius:999px;
+  background:var(--panel-2);border:1px solid var(--line);
+}
+.theme-chip .nm{font-size:13px}
+.theme-chip .ct{font-family:var(--mono);font-size:10px;color:var(--ink-dim)}
+.theme-chip .lift{font-family:var(--mono);font-size:10px;padding:2px 6px;border-radius:4px}
+.theme-chip .lift.up{background:rgba(196,242,92,0.15);color:var(--accent)}
+.theme-chip .lift.down{background:rgba(242,107,107,0.15);color:var(--rose)}
+
+.signature{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.signature li{
+  list-style:none;padding:12px 14px;border-radius:10px;
+  background:var(--panel-2);border:1px solid var(--line);
+  font-size:13px;color:var(--ink);display:flex;gap:10px;align-items:flex-start;
+}
+.signature li::before{content:"→";color:var(--accent);font-family:var(--mono);flex-shrink:0}
+
+/* Archaeology */
+.arch-timeline{position:relative;padding:20px 0}
+.arch-timeline::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:var(--line)}
+.arch-row{display:grid;grid-template-columns:repeat(10,1fr);gap:12px}
+.arch-item{
+  background:var(--panel-2);border:1px solid var(--line);border-radius:12px;
+  padding:14px;display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:.2s;
+}
+.arch-item:hover{border-color:var(--accent-2);transform:translateY(-2px)}
+.arch-item.hot{border-color:rgba(196,242,92,0.4);background:linear-gradient(180deg,rgba(196,242,92,0.06),var(--panel-2))}
+.arch-item .topic{font-size:13px;font-weight:500;line-height:1.3}
+.arch-item .peak{font-family:var(--mono);font-size:10px;color:var(--ink-faint)}
+.arch-item .state{font-family:var(--mono);font-size:10px;letter-spacing:.04em;padding:2px 6px;border-radius:4px;align-self:flex-start;margin-top:4px}
+.state.s-revive{background:rgba(196,242,92,0.15);color:var(--accent)}
+.state.s-long{background:rgba(125,211,252,0.15);color:var(--accent-2)}
+.state.s-burst{background:rgba(242,166,90,0.18);color:var(--warm)}
+.state.s-short{background:rgba(242,107,107,0.15);color:var(--rose)}
+.state.s-dead{background:rgba(255,255,255,0.06);color:var(--ink-faint)}
+.arch-item .rev{display:flex;align-items:center;gap:6px;margin-top:4px}
+.arch-item .rev-bar{flex:1;height:4px;background:var(--bg-soft);border-radius:2px;overflow:hidden}
+.arch-item .rev-bar > div{height:100%;background:var(--accent);border-radius:2px}
+.arch-item .rev-sc{font-family:var(--mono);font-size:10px;color:var(--accent)}
+.arch-item .reason{font-size:11px;color:var(--ink-dim);line-height:1.5;margin-top:4px}
+
+/* Evolution */
+.evo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.evo-col h4{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--ink-dim);
+  text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line);
+}
+.evo-col.still h4{color:var(--accent)}
+.evo-col.fade h4{color:var(--rose)}
+.evo-col.reemerge h4{color:var(--violet)}
+.evo-item{
+  background:var(--panel-2);border:1px solid var(--line);border-radius:10px;
+  padding:14px;margin-bottom:10px;
+}
+.evo-item .nm{font-size:13px;margin-bottom:6px}
+.evo-item .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--ink-faint);margin-bottom:8px}
+.evo-item .hb{height:4px;background:var(--bg-soft);border-radius:2px;overflow:hidden;margin-bottom:8px}
+.evo-item .hb > div{height:100%;border-radius:2px}
+.evo-col.still .hb > div{background:var(--accent)}
+.evo-col.fade .hb > div{background:var(--rose)}
+.evo-col.reemerge .hb > div{background:var(--violet)}
+.evo-item .note{font-size:11px;color:var(--ink-dim);line-height:1.5}
+
+/* Opportunities */
+.opp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.opp-card{
+  background:var(--panel-2);border:1px solid var(--line);border-radius:16px;
+  padding:22px;position:relative;overflow:hidden;
+}
+.opp-card::before{
+  content:"";position:absolute;top:0;left:0;width:4px;height:100%;
+  background:linear-gradient(180deg,var(--accent),var(--accent-2));
+}
+.opp-card .id{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.16em}
+.opp-card h4{font-family:var(--serif);font-size:20px;font-weight:500;margin:8px 0 14px;line-height:1.3}
+.opp-card .why{font-size:13px;color:var(--ink-dim);line-height:1.6;margin-bottom:18px}
+.opp-card .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;font-size:12px;margin-bottom:18px}
+.opp-card .grid .k{color:var(--ink-faint);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.opp-card .grid .v{color:var(--ink)}
+.opp-card .scores{display:flex;gap:18px;padding-top:14px;border-top:1px solid var(--line)}
+.opp-card .scores div{flex:1;text-align:center}
+.opp-card .scores .k{font-family:var(--mono);font-size:10px;color:var(--ink-faint);letter-spacing:.1em}
+.opp-card .scores .v{font-family:var(--serif);font-size:22px;color:var(--accent);margin-top:4px}
+
+/* Drafts */
+.drafts-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.drafts-tabs button{
+  padding:8px 14px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-dim);
+}
+.drafts-tabs button.active{background:var(--accent);color:#0B0D0C;border-color:transparent}
+.draft-doc{
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;
+  padding:32px;font-family:var(--serif);
+}
+.draft-doc .style-tag{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.1em;margin-bottom:8px}
+.draft-doc h3{font-size:28px;font-weight:500;line-height:1.3;margin-bottom:18px}
+.draft-doc .blk{font-size:15px;line-height:1.8;color:var(--ink);margin-bottom:18px;white-space:pre-line}
+.draft-doc .blk.hook{color:var(--ink-dim);font-style:italic;border-left:2px solid var(--accent);padding-left:16px}
+.draft-doc .blk.end{color:var(--accent-2);border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
+
+/* Forecast */
+.forecast-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.metric-row{
+  display:grid;grid-template-columns:80px 1fr 90px 90px;align-items:center;
+  padding:14px 0;border-bottom:1px solid var(--line);gap:14px;
+}
+.metric-row:last-child{border-bottom:0}
+.metric-row .nm{font-size:14px}
+.metric-row .bars{position:relative;height:10px;background:var(--panel-2);border-radius:999px;overflow:hidden}
+.metric-row .bars .b-p50{position:absolute;top:0;left:0;height:100%;background:var(--accent);border-radius:999px}
+.metric-row .bars .b-p90{position:absolute;top:0;left:0;height:100%;background:rgba(196,242,92,0.25);border-radius:999px}
+.metric-row .bars .b-base{position:absolute;top:0;left:0;height:100%;background:var(--ink-faint);border-radius:999px;opacity:.5}
+.metric-row .v50{font-family:var(--mono);font-size:13px;color:var(--accent);text-align:right}
+.metric-row .v90{font-family:var(--mono);font-size:11px;color:var(--ink-dim);text-align:right}
+
+.lifecycle-card{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.lifecycle-card h5{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink-dim);text-transform:uppercase;margin-bottom:14px}
+
+.quality-ring{
+  width:160px;height:160px;margin:0 auto 18px;
+}
+.risk-list{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.risk-list li{
+  list-style:none;font-size:12px;color:var(--warm);padding:8px 12px;
+  background:rgba(242,166,90,0.08);border:1px solid rgba(242,166,90,0.2);border-radius:8px;
+  display:flex;gap:8px;
+}
+.risk-list li::before{content:"⚠";flex-shrink:0}
+
+/* Final Report */
+.report-cover{
+  background:linear-gradient(180deg,rgba(196,242,92,0.06),transparent),var(--panel);
+  border:1px solid var(--line);border-radius:24px;padding:48px;
+  display:grid;grid-template-columns:1.4fr 1fr;gap:48px;
+}
+.report-cover .left h2{font-family:var(--serif);font-size:48px;font-weight:500;line-height:1.05;margin-bottom:18px}
+.report-cover .left h2 em{color:var(--accent);font-style:italic}
+.report-cover .left p{color:var(--ink-dim);font-size:15px;line-height:1.7;margin-bottom:14px}
+.report-cover .left .meta{display:flex;gap:24px;margin-top:24px;font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.08em}
+.report-cover .toc{background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:24px}
+.report-cover .toc h6{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--accent);margin-bottom:14px;text-transform:uppercase}
+.report-cover .toc ol{list-style:none;counter-reset:toc;display:flex;flex-direction:column;gap:10px}
+.report-cover .toc ol li{counter-increment:toc;display:flex;gap:14px;font-size:13px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.report-cover .toc ol li::before{content:"0" counter(toc);font-family:var(--mono);font-size:11px;color:var(--accent)}
+.report-cover .toc ol li:last-child{border-bottom:0}
+
+/* Footer */
+.footer{
+  max-width:1480px;margin:48px auto 0;padding:32px;
+  border-top:1px solid var(--line);display:flex;justify-content:space-between;
+  font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.08em;
+}
+
+/* utility */
+.hidden{display:none !important}
+.scroll-x{overflow-x:auto;scrollbar-width:thin}
+.flex{display:flex}
+.between{justify-content:space-between}
+.gap-8{gap:8px}.gap-12{gap:12px}.gap-16{gap:16px}.gap-24{gap:24px}
+.mt-8{margin-top:8px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}.mt-32{margin-top:32px}
+
+/* responsive */
+@media (max-width: 1100px){
+  .pipeline{grid-template-columns:repeat(2,1fr)}
+  .repo-grid{grid-template-columns:repeat(2,1fr)}
+  .genome-grid,.forecast-grid{grid-template-columns:1fr}
+  .opp-grid{grid-template-columns:1fr}
+  .evo-grid{grid-template-columns:1fr}
+  .report-cover{grid-template-columns:1fr;padding:28px}
+  .arch-row{grid-template-columns:repeat(2,1fr)}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ================= TOPBAR ================= -->
+<header class="topbar">
+  <div class="brand">
+    <div class="dot"></div>
+    <b>CONTENT GENOME</b>
+    <span>·  内容基因组系统</span>
+  </div>
+  <nav>
+    <button data-target="sec-pipeline" class="active">Pipeline</button>
+    <button data-target="sec-a1">A1 仓库</button>
+    <button data-target="sec-a2">A2 基因</button>
+    <button data-target="sec-a3">A3 考古</button>
+    <button data-target="sec-a4">A4 演化</button>
+    <button data-target="sec-a5">A5 机会</button>
+    <button data-target="sec-a6">A6 创作</button>
+    <button data-target="sec-a7">A7 预测</button>
+    <button data-target="sec-report">最终报告</button>
+  </nav>
+  <div class="actions">
+    <button class="btn" id="btn-play">▶ 自动演示</button>
+    <button class="btn primary" id="btn-export">↓ 导出报告</button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="kicker">A WorkBuddy multi-agent system · 2026 参赛 Demo</div>
+  <h1>不是帮你写内容，<br>是替你<em>读懂</em>你自己的内容基因。</h1>
+  <p class="lede">Content Genome 是一套由 7 个 AI Agent 组成的内容创作系统。从素材库构建、基因提取、历史考古、规律演化、机会发现，到内容生产、效果预测——一条流水线让创作者把过去三年的所有作品，变成未来三年的内容资产。</p>
+  <div class="meta" id="hero-meta"></div>
+</section>
+
+<!-- ================= PIPELINE ================= -->
+<section class="section" id="sec-pipeline">
+  <div class="section-head">
+    <div class="title">
+      <span class="num">PIPELINE</span>
+      <h2>7-Agent 协作流水线</h2>
+    </div>
+    <div class="sub">点击任意 Agent 查看其工作面板；点击右上「自动演示」可观看完整流程。所有 Agent 共享同一份知识库，并随新内容持续更新基因画像。</div>
+  </div>
+
+  <div class="pipeline" id="pipeline"></div>
+
+  <div class="pipeline-controls">
+    <div class="stage-label" id="stage-label">A1 · Content Collector</div>
+    <div class="progress"><div id="progress-bar" style="width:14%"></div></div>
+    <div style="font-family:var(--mono);font-size:11px;color:var(--ink-dim);letter-spacing:.1em">SHARED KNOWLEDGE BASE · LIVE</div>
+  </div>
+
+  <!-- Detail panels mounted here -->
+  <div class="detail-wrap">
+
+    <!-- ============== A1 ============== -->
+    <div class="panel detail-panel" id="sec-a1">
+      <h3>① Content Collector — 你的素材库已自动建好</h3>
+      <div class="desc">已自动采集 7 个平台的 412 篇历史内容，按主题、平台、时间、互动表现建立统一索引，可被后续 Agent 跨内容检索。</div>
+      <div class="hero meta" style="padding:0;margin-bottom:24px"><div class="meta" id="repo-summary" style="margin-top:0;border-radius:14px"></div></div>
+      <div class="repo-grid" id="repo-grid"></div>
+    </div>
+
+    <!-- ============== A2 ============== -->
+    <div class="panel detail-panel hidden" id="sec-a2">
+      <h3>② Genome Extraction — 你的内容基因画像</h3>
+      <div class="desc">从 412 篇内容中提取 8 维度基因指纹、7 个高频主题、5 条招牌动作（Signature Moves），以及一份语气指纹。</div>
+      <div class="genome-grid">
+        <div>
+          <div class="dim-list" id="genome-dims"></div>
+          <div style="margin-top:32px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--ink-dim);text-transform:uppercase;margin-bottom:14px">High-Lift Themes</div>
+          <div class="themes" id="genome-themes"></div>
+        </div>
+        <div>
+          <div style="font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--ink-dim);text-transform:uppercase;margin-bottom:14px">Voice Print · 语气指纹</div>
+          <div id="voice-radar" style="display:flex;justify-content:center;padding:8px 0"></div>
+          <div style="font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--ink-dim);text-transform:uppercase;margin:24px 0 14px">Signature Moves · 招牌动作</div>
+          <ul class="signature" id="genome-signature"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== A3 ============== -->
+    <div class="panel detail-panel hidden" id="sec-a3">
+      <h3>③ Content Archaeology — 互联网内容考古</h3>
+      <div class="desc">扫描全网过去 10 年内容生命周期，识别哪些话题正在沉睡、哪些正在复活、哪些将永远长青——按 Revival Score 排序。</div>
+      <div class="arch-row" id="arch-grid"></div>
+    </div>
+
+    <!-- ============== A4 ============== -->
+    <div class="panel detail-panel hidden" id="sec-a4">
+      <h3>④ Pattern Evolution — 规律演化报告</h3>
+      <div class="desc">用你的 Genome × 全网考古做时间对照，找出三类规律：哪些仍在生效、哪些已经失效、哪些正在重新出现。</div>
+      <div class="evo-grid">
+        <div class="evo-col still"><h4>▲ 仍在生效 · Still Working</h4><div id="evo-still"></div></div>
+        <div class="evo-col fade"><h4>▼ 已经失效 · Fading</h4><div id="evo-fade"></div></div>
+        <div class="evo-col reemerge"><h4>↻ 正在重生 · Re-emerging</h4><div id="evo-reemerge"></div></div>
+      </div>
+    </div>
+
+    <!-- ============== A5 ============== -->
+    <div class="panel detail-panel hidden" id="sec-a5">
+      <h3>⑤ Opportunity Discovery — 未来 12 个月机会地图</h3>
+      <div class="desc">综合 Genome 匹配度 × 复活势能 × 当前热度 × 竞争密度，输出 6 个可立即开工的选题，每个都附带平台/时段/受众建议。</div>
+      <div class="opp-grid" id="opp-grid"></div>
+    </div>
+
+    <!-- ============== A6 ============== -->
+    <div class="panel detail-panel hidden" id="sec-a6">
+      <h3>⑥ Content Creator — 按你的基因生成多版本草稿</h3>
+      <div class="desc">仅针对 A5 筛选出的机会 O1「超级个体 × AI 协作方法论」生成，严格沿用你的语言风格、表达节奏与价值观，避免模板化。</div>
+      <div class="drafts-tabs" id="draft-tabs"></div>
+      <div class="draft-doc" id="draft-doc"></div>
+    </div>
+
+    <!-- ============== A7 ============== -->
+    <div class="panel detail-panel hidden" id="sec-a7">
+      <h3>⑦ Impact Simulation — 传播效果预测</h3>
+      <div class="desc">基于 412 篇历史数据训练的预测模型，给出 P50/P90 区间预估、互动质量评分、热度衰减曲线和长期价值判断。</div>
+      <div class="forecast-grid">
+        <div>
+          <div style="font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--ink-dim);text-transform:uppercase;margin-bottom:8px">Metric Forecast · 指标预测</div>
+          <div style="font-size:11px;color:var(--ink-faint);margin-bottom:14px">
+            <span style="display:inline-block;width:10px;height:10px;background:var(--accent);border-radius:2px;vertical-align:middle"></span> P50 中位预估
+            <span style="display:inline-block;width:10px;height:10px;background:rgba(196,242,92,0.25);border-radius:2px;vertical-align:middle;margin-left:14px"></span> P90 上限
+            <span style="display:inline-block;width:10px;height:10px;background:var(--ink-faint);border-radius:2px;vertical-align:middle;margin-left:14px"></span> 历史均值
+          </div>
+          <div id="forecast-metrics"></div>
+        </div>
+        <div>
+          <div class="lifecycle-card">
+            <h5>Quality Score · 互动质量</h5>
+            <div id="quality-ring"></div>
+            <div style="text-align:center;font-size:12px;color:var(--ink-dim);margin-top:-4px">综合点赞率 / 收藏率 / 评论深度 / 转发链路</div>
+          </div>
+          <div class="lifecycle-card" style="margin-top:14px">
+            <h5>Lifecycle Heat Curve · 热度生命周期</h5>
+            <div id="lifecycle-curve"></div>
+            <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:11px;color:var(--ink-dim)">
+              <span>长期价值：<span id="ltv-text" style="color:var(--accent)"></span></span>
+              <span>模型置信度：<span id="confidence-text" style="color:var(--accent-2)"></span></span>
+            </div>
+            <ul class="risk-list" id="risk-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FINAL REPORT ================= -->
+<section class="section" id="sec-report">
+  <div class="section-head">
+    <div class="title">
+      <span class="num">FINAL</span>
+      <h2>《Content Genome Report》— 创作者的内容资产护照</h2>
+    </div>
+    <div class="sub">一份系统输出的最终交付：从画像到机会到草稿到预测，构成可持续迭代的内容生产机制。</div>
+  </div>
+
+  <div class="report-cover">
+    <div class="left">
+      <h2>把过去的每一篇内容，<br>变成<em>未来的复利资产</em>。</h2>
+      <p>Content Genome Report 不是数据看板，而是一套创作者的"内容 DNA 体检报告"。它告诉你：你的内容真正擅长什么、你过去的哪些规律仍然奏效、哪些已经失效、哪些正在被时代重新需要——以及你现在最该写什么。</p>
+      <p>报告会随你每发布一篇新内容自动更新基因画像，让创作系统持续学习，而不是一次性结论。</p>
+      <div class="meta">
+        <span>VERSION 2026.06</span>
+        <span>·</span>
+        <span>POWERED BY WORKBUDDY</span>
+        <span>·</span>
+        <span>7 AGENTS · 1 KNOWLEDGE BASE</span>
+      </div>
+    </div>
+    <div class="toc">
+      <h6>Table of Contents</h6>
+      <ol>
+        <li>内容基因画像（8 维 + 语气指纹）</li>
+        <li>历史内容考古分析（10 话题 × 10 年）</li>
+        <li>长期有效规律（4 条招牌动作）</li>
+        <li>已失效规律（4 条需淘汰）</li>
+        <li>新机会地图（6 个可立即开工选题）</li>
+        <li>推荐创作主题（含平台 / 时段 / 受众）</li>
+        <li>AI 生成内容（3 个版本草稿）</li>
+        <li>传播效果预测（含长期价值与风险）</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div>© 2026 Content Genome · A WorkBuddy Multi-Agent Demo</div>
+  <div>BUILT FOR CREATORS WHO TREAT THEIR ARCHIVE AS A LIVING SYSTEM</div>
+</footer>
+
+<script>
+// === Content Genome — Mock Dataset ===
+// 模拟某位"职场成长 + 个人IP"赛道创作者的 3 年历史内容，以及全网考古数据
+window.CG_DATA = (function () {
+  const creator = {
+    name: "林晓 / Echo Lin",
+    handle: "@echo.lin",
+    track: "职场成长 · 个人IP · 副业认知",
+    activeSince: "2023-01",
+    platforms: ["公众号", "小红书", "知乎", "微博", "视频脚本", "播客", "评论区"],
+    totalPieces: 412,
+    totalReads: "1,287万",
+    totalFollowers: "38.2万"
+  };
+
+  // Agent 1: Content Repository（精选 18 条做演示）
+  const repository = [
+    { id: 1, title: "为什么我劝你别太早辞职做自由职业", platform: "公众号", date: "2023-02-14", reads: 128000, likes: 4200, comments: 612, type: "认知反转", emotion: "冷静劝退", hook: "数据+反共识" },
+    { id: 2, title: "月薪3千到3万，我只做对了一件事", platform: "小红书", date: "2023-04-09", reads: 412000, likes: 31000, comments: 2100, type: "成长叙事", emotion: "热血爽文", hook: "数字对比" },
+    { id: 3, title: "副业不是答案，资产化才是", platform: "知乎", date: "2023-06-22", reads: 89000, likes: 5800, comments: 430, type: "认知升级", emotion: "深度冷思考", hook: "概念重塑" },
+    { id: 4, title: "凌晨四点的北京，没有奇迹", platform: "公众号", date: "2023-08-30", reads: 234000, likes: 8900, comments: 1340, type: "情绪共振", emotion: "疲惫共情", hook: "场景白描" },
+    { id: 5, title: "我整理了200位35+裸辞者的去向", platform: "知乎", date: "2023-10-11", reads: 521000, likes: 23000, comments: 3200, type: "调研报告", emotion: "理性焦虑", hook: "样本量背书" },
+    { id: 6, title: "停止用'努力'安慰自己", platform: "小红书", date: "2023-12-05", reads: 678000, likes: 52000, comments: 4100, type: "金句重锤", emotion: "清醒一击", hook: "动词命令式" },
+    { id: 7, title: "2024年，请把'稳定'重新定义", platform: "公众号", date: "2024-01-02", reads: 312000, likes: 12000, comments: 980, type: "年度纲领", emotion: "笃定希望", hook: "时间锚点" },
+    { id: 8, title: "AI不会取代你，但用AI的人会", platform: "知乎", date: "2024-03-17", reads: 892000, likes: 41000, comments: 5600, type: "趋势预警", emotion: "紧迫感", hook: "句式对仗" },
+    { id: 9, title: "我花6万学的课，3条建议免费送你", platform: "小红书", date: "2024-05-08", reads: 1240000, likes: 98000, comments: 7800, type: "干货输出", emotion: "慷慨感", hook: "价格锚定" },
+    { id: 10, title: "为什么大厂P8都在偷偷做这件事", platform: "公众号", date: "2024-07-19", reads: 456000, likes: 18000, comments: 2100, type: "圈层窥探", emotion: "好奇驱动", hook: "身份悬念" },
+    { id: 11, title: "30岁，我学会了不解释", platform: "微博", date: "2024-09-02", reads: 2310000, likes: 187000, comments: 12000, type: "人生切片", emotion: "通透感", hook: "年龄+反抗" },
+    { id: 12, title: "副业第一桶金：我做错的7件事", platform: "知乎", date: "2024-11-14", reads: 387000, likes: 15600, comments: 2300, type: "踩坑复盘", emotion: "袒露真诚", hook: "负面清单" },
+    { id: 13, title: "2025，做一个'反算法'的人", platform: "公众号", date: "2025-01-03", reads: 567000, likes: 28000, comments: 3400, type: "价值观宣言", emotion: "对抗感", hook: "反潮流" },
+    { id: 14, title: "我把ChatGPT当陪练，月入翻倍", platform: "小红书", date: "2025-03-21", reads: 1890000, likes: 142000, comments: 9100, type: "工具×结果", emotion: "兴奋安利", hook: "AI+收入" },
+    { id: 15, title: "停更3个月后，我想清楚的5件事", platform: "公众号", date: "2025-06-08", reads: 689000, likes: 34000, comments: 4800, type: "归来叙事", emotion: "沉淀感", hook: "悬念回归" },
+    { id: 16, title: "为什么我开始拒绝'快'", platform: "知乎", date: "2025-09-12", reads: 412000, likes: 21000, comments: 2900, type: "节奏哲学", emotion: "慢生活", hook: "反时代" },
+    { id: 17, title: "AI时代，真正稀缺的是判断力", platform: "公众号", date: "2025-12-20", reads: 934000, likes: 47000, comments: 5200, type: "时代论断", emotion: "笃定", hook: "稀缺性话术" },
+    { id: 18, title: "我重看了10年前的自己，哭了", platform: "小红书", date: "2026-03-15", reads: 1560000, likes: 121000, comments: 8400, type: "时间回望", emotion: "怀旧+成长", hook: "时间对照" }
+  ];
+
+  // Agent 2: Genome（基因画像）
+  const genome = {
+    dimensions: [
+      { name: "主题密度", score: 88, note: "高度聚焦：职场×成长×认知" },
+      { name: "叙事张力", score: 92, note: "擅长'反共识开场+数据中段+金句收尾'" },
+      { name: "情绪曲线", score: 81, note: "冷静起 → 共情中段 → 笃定收束" },
+      { name: "标题工程", score: 95, note: "数字、对仗、悬念、反潮流四种武器" },
+      { name: "价值观一致性", score: 97, note: "始终倡导'长期主义+反内卷'" },
+      { name: "互动设计", score: 76, note: "评论区固定3个引导话术" },
+      { name: "视觉锤", score: 72, note: "封面统一深绿+米白，IP识别强" },
+      { name: "发布节律", score: 84, note: "周二/周日晚8点 双峰" }
+    ],
+    topThemes: [
+      { tag: "长期主义", count: 67, lift: 1.42 },
+      { tag: "反内卷", count: 54, lift: 1.31 },
+      { tag: "AI×个体", count: 48, lift: 1.78 },
+      { tag: "副业资产化", count: 41, lift: 1.22 },
+      { tag: "认知升级", count: 39, lift: 1.18 },
+      { tag: "中年焦虑", count: 33, lift: 1.05 },
+      { tag: "数字游民", count: 22, lift: 0.86 }
+    ],
+    signatureMoves: [
+      "开头用'我'+具体场景，3 秒卷入",
+      "中段必插一段调研或数据（200位样本/6万学费等）",
+      "金句永远在倒数第二段，留白一行后收尾",
+      "评论区第一条永远是反问句，触发讨论",
+      "封面色卡固定：墨绿 #1F3A2E + 米白 #F4EFE6"
+    ],
+    voicePrint: { 冷静: 32, 共情: 24, 笃定: 22, 反讽: 12, 热血: 10 },
+    publishHeatmap: [
+      // 周日~周六 × 0~23h（简化为4个时段）
+      [2,1,1,8], [3,1,2,6], [4,1,2,10], [2,1,1,5], [3,2,2,7], [2,1,1,4], [3,1,2,9]
+    ]
+  };
+
+  // Agent 3: Content Archaeology（互联网考古）
+  const archaeology = [
+    { topic: "数字游民", peak: "2019", state: "周期性复活", revivalScore: 78, reason: "远程办公常态化 + AI 工具普及，2026 重新具备语境" },
+    { topic: "35岁危机", peak: "2021", state: "长期存在", revivalScore: 92, reason: "代际焦虑结构未变，但叙事需要从'危机'转向'重启'" },
+    { topic: "FIRE 财务自由", peak: "2020", state: "短暂热点", revivalScore: 41, reason: "高利率环境下叙事失效，需迭代为'半 FIRE'" },
+    { topic: "反内卷", peak: "2022", state: "持续存在", revivalScore: 85, reason: "用户疲劳但仍刚需，需要新隐喻替代'内卷'一词" },
+    { topic: "斜杠青年", peak: "2017", state: "已消亡", revivalScore: 28, reason: "概念被'个体户/超级个体'迭代" },
+    { topic: "超级个体", peak: "2024", state: "正在爆发", revivalScore: 96, reason: "AI 让一人公司成为可能，话题红利窗口期 12 个月" },
+    { topic: "长期主义", peak: "2019", state: "周期性复活", revivalScore: 88, reason: "短期主义疲劳期，重新被需要" },
+    { topic: "数字极简", peak: "2018", state: "周期性复活", revivalScore: 73, reason: "信息过载+AI噪音，新一轮渴望" },
+    { topic: "副业刚需", peak: "2023", state: "持续存在", revivalScore: 81, reason: "话题不会消失但需差异化角度" },
+    { topic: "AI陪练/AI协作", peak: "2025", state: "正在爆发", revivalScore: 98, reason: "工具成熟到方法论沉淀的关键窗口" }
+  ];
+
+  // Agent 4: Evolution（规律演化）
+  const evolution = {
+    stillWorking: [
+      { rule: "数字+反共识标题", since: "2018", health: 94, note: "10年验证，跨平台通用" },
+      { rule: "第一人称场景化开头", since: "2019", health: 91, note: "对抗AI同质化的护城河" },
+      { rule: "评论区运营反问句", since: "2020", health: 88, note: "算法依旧奖励互动深度" },
+      { rule: "金句单段排版", since: "2017", health: 86, note: "适合截图传播，长青" }
+    ],
+    fading: [
+      { rule: "震惊体/标题党", since: "2016", health: 22, note: "平台风控 + 用户疲劳双杀" },
+      { rule: "鸡汤式励志收尾", since: "2015", health: 31, note: "Z世代天然反感" },
+      { rule: "纯干货清单文", since: "2019", health: 38, note: "AI 一键生成，失去稀缺性" },
+      { rule: "焦虑贩卖型选题", since: "2021", health: 29, note: "舆论环境转向'反PUA'" }
+    ],
+    reemerging: [
+      { rule: "长文深度调研", since: "2014→2026", health: 82, note: "在AI快餐内容反噬下重新值钱" },
+      { rule: "播客式慢内容", since: "2017→2025", health: 79, note: "陪伴感稀缺品" },
+      { rule: "作者本人出镜", since: "2016→2026", health: 84, note: "对抗AI生成的最后堡垒" },
+      { rule: "纸质感排版", since: "2015→2026", health: 71, note: "审美回潮" }
+    ]
+  };
+
+  // Agent 5: Opportunity Map
+  const opportunities = [
+    {
+      id: "O1",
+      title: "超级个体 × AI协作方法论：一人公司的 12 个月路线图",
+      why: "Genome 中'AI×个体'lift 1.78，全网考古'超级个体'revival 96，窗口期 12 个月",
+      platforms: ["公众号", "知乎", "播客"],
+      bestTime: "周日 20:00",
+      audience: "25-38 岁职场转型者 / 自由职业意向者",
+      competition: "中（账号约 80 个但深度不足）",
+      longevity: 92,
+      heat: 96,
+      fitGenome: 94
+    },
+    {
+      id: "O2",
+      title: "反算法生活：在推荐流之外，重建你的注意力主权",
+      why: "对应作者'反潮流'基因 + 数字极简考古复活信号",
+      platforms: ["公众号", "小红书"],
+      bestTime: "周二 21:00",
+      audience: "信息过载的资深用户 / 内容创作者同行",
+      competition: "低",
+      longevity: 88,
+      heat: 74,
+      fitGenome: 97
+    },
+    {
+      id: "O3",
+      title: "35+ 重启计划：不是危机，是第二曲线的入口",
+      why: "35岁危机话题 revival 92，但叙事需翻转，符合作者'反共识'基因",
+      platforms: ["知乎", "公众号"],
+      bestTime: "周三 12:30",
+      audience: "32-42 岁中年职场人",
+      competition: "高（但作者具备调研壁垒）",
+      longevity: 95,
+      heat: 88,
+      fitGenome: 90
+    },
+    {
+      id: "O4",
+      title: "把 AI 当陪练：我每天 30 分钟的'认知健身房'",
+      why: "'AI陪练'考古 revival 98 + 作者过往同主题爆款验证",
+      platforms: ["小红书", "视频脚本"],
+      bestTime: "周日 20:00",
+      audience: "Z世代+轻中年学习者",
+      competition: "高",
+      longevity: 76,
+      heat: 98,
+      fitGenome: 89
+    },
+    {
+      id: "O5",
+      title: "停更复盘：在内容工业化时代，为什么我选择慢下来",
+      why: "作者历史'归来叙事'稳定爆款 + 慢内容规律 reemerging 79",
+      platforms: ["公众号", "播客"],
+      bestTime: "周日 21:30",
+      audience: "深度读者 / 同行创作者",
+      competition: "低",
+      longevity: 90,
+      heat: 70,
+      fitGenome: 96
+    },
+    {
+      id: "O6",
+      title: "半FIRE：在高利率时代，我重新定义了财务自由",
+      why: "FIRE 概念失效但'半FIRE'迭代叙事空白，作者具备资产化基因",
+      platforms: ["知乎", "公众号"],
+      bestTime: "周六 10:00",
+      audience: "30-45 岁中产 / 一线城市职场人",
+      competition: "中",
+      longevity: 86,
+      heat: 78,
+      fitGenome: 85
+    }
+  ];
+
+  // Agent 6: Generated Drafts（针对 O1）
+  const drafts = [
+    {
+      version: "V1 · 公众号长文版",
+      title: "一人公司的 12 个月：我把自己拆成了一家小型 SaaS",
+      hook: "上周三凌晨两点，我盯着自己 Notion 里的 7 个角色：CEO、产品、运营、客服、财务、HR、还有那个负责给我自己写周报的'打工人'。",
+      body: "三年前我说'副业不是答案，资产化才是'。今天我想更新这句话——\n\n资产化也不是答案。**自我系统化**才是。\n\n我整理了过去 12 个月，一个人完成了 4 条产品线、187 万营收的全过程。不讲鸡汤，只讲三件最反直觉的事……",
+      ending: "AI 不会让你成为超级个体。\n但它会让那些早就把自己当公司在经营的人，第一次拥有了一支真正的团队。\n\n你准备好当自己的 CEO 了吗？",
+      style: "冷静起 / 数据中段 / 笃定收尾"
+    },
+    {
+      version: "V2 · 小红书图文版",
+      title: "30岁，我把自己注册成了一家公司｜超级个体的12个月",
+      hook: "📌 不是辞职做自由职业\n📌 不是搞副业\n📌 是把'我'这个人，当成一家公司在运营",
+      body: "1️⃣ 我有 7 个角色，每周三复盘\n2️⃣ AI 是我的第 8 位员工\n3️⃣ 月度财报比朋友圈更新更频繁\n4️⃣ ……",
+      ending: "评论区告诉我，如果你要给'你这家公司'起名字，叫什么？",
+      style: "标签化 / 短句 / 互动收尾"
+    },
+    {
+      version: "V3 · 播客口播版",
+      title: "EP47｜一个人，一家公司，一年——超级个体的真实账本",
+      hook: "（开场 BGM 渐入）大家好，我是林晓。今天这期节目，我想跟你聊一个我憋了一年才敢讲的故事——我把自己活成了一家公司。",
+      body: "我先给你报一组数字：12 个月，4 条产品线，187 万营收，0 个员工，1 个 AI 助理。听起来像凡尔赛，但今天我要讲的不是结果，是过程里那些没人告诉过我的坑……",
+      ending: "如果你也在想'我能不能成为超级个体'，先别急着答案。问问自己第一个问题——你愿意每周三凌晨两点，给自己开一次复盘会吗？",
+      style: "陪伴感 / 长叙事 / 提问收尾"
+    }
+  ];
+
+  // Agent 7: Impact Forecast（针对 V1）
+  const forecast = {
+    metrics: [
+      { name: "阅读", p50: 520000, p90: 940000, baseline: 280000 },
+      { name: "点赞", p50: 24000, p90: 46000, baseline: 12000 },
+      { name: "收藏", p50: 38000, p90: 71000, baseline: 14000 },
+      { name: "评论", p50: 3100, p90: 5800, baseline: 1400 },
+      { name: "转发", p50: 8900, p90: 17200, baseline: 3600 }
+    ],
+    qualityScore: 87,
+    lifecycle: [
+      { day: 0, heat: 100 },
+      { day: 1, heat: 92 },
+      { day: 3, heat: 64 },
+      { day: 7, heat: 41 },
+      { day: 14, heat: 28 },
+      { day: 30, heat: 19 },
+      { day: 90, heat: 14 },
+      { day: 180, heat: 12 },
+      { day: 365, heat: 11 }
+    ],
+    longTermValue: "高（预计 12 个月内可被引用/二创 ≥ 24 次）",
+    riskFlags: ["'187万营收'数据需脱敏或加披露", "AI 主题已饱和，开头务必差异化"],
+    confidence: 0.82
+  };
+
+  return { creator, repository, genome, archaeology, evolution, opportunities, drafts, forecast };
+})();
+
+</script>
+<script>
+// ===== Content Genome — App Logic =====
+const D = window.CG_DATA;
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+// 数字简写
+const fmt = (n) => {
+  if (n >= 10000) return (n/10000).toFixed(n>=100000?0:1) + "w";
+  if (n >= 1000) return (n/1000).toFixed(1) + "k";
+  return n + "";
+};
+
+// === Hero ===
+function renderHero() {
+  const c = D.creator;
+  $("#hero-meta").innerHTML = `
+    <div><div class="k">Creator</div><div class="v">${c.name}</div><div class="s">${c.handle} · ${c.track}</div></div>
+    <div><div class="k">Active Since</div><div class="v">${c.activeSince}</div><div class="s">已运营 ${monthsBetween(c.activeSince,"2026-06")} 个月</div></div>
+    <div><div class="k">Total Pieces</div><div class="v">${c.totalPieces}</div><div class="s">跨 ${c.platforms.length} 个平台</div></div>
+    <div><div class="k">Total Reads</div><div class="v">${c.totalReads}</div><div class="s">粉丝累计 ${c.totalFollowers}</div></div>
+  `;
+}
+function monthsBetween(a,b){const [ay,am]=a.split("-").map(Number),[by,bm]=b.split("-").map(Number);return (by-ay)*12+(bm-am);}
+
+// === Agent Pipeline ===
+const AGENTS = [
+  { ix:"A1", name:"Content Collector",  role:"采集 7 平台历史内容，建立统一仓库",  out:"Content Repository" },
+  { ix:"A2", name:"Genome Extraction",  role:"提取主题/叙事/情绪/标题/价值观/封面",  out:"Genome Report" },
+  { ix:"A3", name:"Content Archaeology",role:"扫描全网，识别周期性 & 复活话题",       out:"Historical Insight" },
+  { ix:"A4", name:"Pattern Evolution",  role:"对比 Genome × 趋势，划分有效/失效/重生", out:"Evolution Report" },
+  { ix:"A5", name:"Opportunity Discovery",role:"输出未来 6-12 个月可创作话题地图",     out:"Opportunity Map" },
+  { ix:"A6", name:"Content Creator",    role:"按 Genome 生成多版本草稿（非模板化）",   out:"Drafts" },
+  { ix:"A7", name:"Impact Simulation",  role:"预测阅读/互动/生命周期 & 长期价值",       out:"Forecast Report" },
+];
+
+function renderPipeline() {
+  $("#pipeline").innerHTML = AGENTS.map((a,i)=>`
+    <div class="agent-card" data-i="${i}">
+      <div class="status"></div>
+      <div>
+        <div class="ix">${a.ix}</div>
+        <h4>${a.name}</h4>
+        <div class="role">${a.role}</div>
+      </div>
+      <div class="out">▶ ${a.out}</div>
+    </div>
+  `).join("");
+  $$(".agent-card").forEach(card=>{
+    card.addEventListener("click",()=>activate(parseInt(card.dataset.i)));
+  });
+  activate(0);
+}
+
+let current = 0;
+let playing = false;
+function activate(i) {
+  current = i;
+  $$(".agent-card").forEach((c,idx)=>{
+    c.classList.toggle("active", idx===i);
+    c.classList.toggle("done", idx<i);
+  });
+  $("#stage-label").textContent = `${AGENTS[i].ix} · ${AGENTS[i].name}`;
+  $("#progress-bar").style.width = `${((i+1)/AGENTS.length)*100}%`;
+  $$(".detail-panel").forEach((p,idx)=>p.classList.toggle("hidden", idx!==i));
+}
+
+function play() {
+  playing = !playing;
+  $("#btn-play").textContent = playing ? "⏸ 暂停演示" : "▶ 自动演示";
+  if (!playing) return;
+  const step = () => {
+    if (!playing) return;
+    const next = (current+1)%AGENTS.length;
+    activate(next);
+    setTimeout(step, 2600);
+  };
+  setTimeout(step, 800);
+}
+
+// === A1: Repository ===
+function renderRepo() {
+  const wrap = $("#repo-grid");
+  wrap.innerHTML = D.repository.map(r=>{
+    const isHot = r.reads >= 800000;
+    return `<div class="repo-card">
+      <div class="meta"><span>${r.platform} · ${r.date}</span><span>${isHot?"⚡ HOT":""}</span></div>
+      <div class="tt">${r.title}</div>
+      <div class="tags">
+        <span class="tag ${isHot?"hot":""}">${r.type}</span>
+        <span class="tag cool">${r.emotion}</span>
+        <span class="tag">${r.hook}</span>
+      </div>
+      <div class="stats">
+        <span>阅读 <b>${fmt(r.reads)}</b></span>
+        <span>赞 <b>${fmt(r.likes)}</b></span>
+        <span>评 <b>${fmt(r.comments)}</b></span>
+      </div>
+    </div>`;
+  }).join("");
+
+  $("#repo-summary").innerHTML = `
+    <div><div class="k">已采集</div><div class="v">${D.creator.totalPieces}</div><div class="s">条原创内容</div></div>
+    <div><div class="k">平台覆盖</div><div class="v">${D.creator.platforms.length}/7</div><div class="s">${D.creator.platforms.join(" · ")}</div></div>
+    <div><div class="k">索引向量</div><div class="v">1.28M</div><div class="s">用于跨内容检索</div></div>
+    <div><div class="k">最新更新</div><div class="v">12s ago</div><div class="s">实时增量索引</div></div>
+  `;
+}
+
+// === A2: Genome ===
+function renderGenome() {
+  $("#genome-dims").innerHTML = D.genome.dimensions.map(d=>`
+    <div class="dim">
+      <div class="nm">${d.name}</div>
+      <div class="bar"><div style="width:${d.score}%"></div></div>
+      <div class="sc">${d.score}</div>
+      <div class="nt">${d.note}</div>
+    </div>
+  `).join("");
+
+  $("#genome-themes").innerHTML = D.genome.topThemes.map(t=>`
+    <div class="theme-chip">
+      <span class="nm">${t.tag}</span>
+      <span class="ct">×${t.count}</span>
+      <span class="lift ${t.lift>=1?"up":"down"}">${t.lift>=1?"↑":"↓"} ${t.lift.toFixed(2)}x</span>
+    </div>
+  `).join("");
+
+  $("#genome-signature").innerHTML = D.genome.signatureMoves.map(s=>`<li>${s}</li>`).join("");
+
+  // Voice radar
+  drawRadar("#voice-radar", D.genome.voicePrint);
+}
+
+function drawRadar(sel, obj){
+  const el = $(sel); if(!el) return;
+  const keys = Object.keys(obj), vals = Object.values(obj);
+  const cx=140, cy=140, R=100;
+  const N = keys.length;
+  const pts = vals.map((v,i)=>{
+    const a = (Math.PI*2*i/N) - Math.PI/2;
+    const r = R*(v/Math.max(...vals));
+    return [cx+r*Math.cos(a), cy+r*Math.sin(a)];
+  });
+  const axisPts = keys.map((k,i)=>{
+    const a = (Math.PI*2*i/N) - Math.PI/2;
+    return [cx+R*Math.cos(a), cy+R*Math.sin(a), k, a];
+  });
+  const rings = [0.33,0.66,1].map(f=>{
+    const pp = keys.map((_,i)=>{
+      const a = (Math.PI*2*i/N) - Math.PI/2;
+      return `${cx+R*f*Math.cos(a)},${cy+R*f*Math.sin(a)}`;
+    }).join(" ");
+    return `<polygon points="${pp}" fill="none" stroke="rgba(255,255,255,0.08)" />`;
+  }).join("");
+  const poly = `<polygon points="${pts.map(p=>p.join(",")).join(" ")}" fill="rgba(196,242,92,0.18)" stroke="#C4F25C" stroke-width="1.5"/>`;
+  const labels = axisPts.map(([x,y,k,a])=>{
+    const lx = cx + (R+18)*Math.cos(a);
+    const ly = cy + (R+18)*Math.sin(a);
+    return `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" fill="#9BA199" font-family="JetBrains Mono" font-size="11">${k} ${obj[k]}</text>`;
+  }).join("");
+  el.innerHTML = `<svg viewBox="0 0 280 280" width="280" height="280">${rings}${poly}${labels}</svg>`;
+}
+
+// === A3: Archaeology ===
+function renderArchaeology(){
+  const sorted = [...D.archaeology].sort((a,b)=>b.revivalScore-a.revivalScore);
+  $("#arch-grid").innerHTML = sorted.map(t=>{
+    const stateClass = {
+      "周期性复活":"s-revive","长期存在":"s-long","持续存在":"s-long",
+      "正在爆发":"s-burst","短暂热点":"s-short","已消亡":"s-dead"
+    }[t.state]||"";
+    return `<div class="arch-item ${t.revivalScore>=80?"hot":""}">
+      <div class="topic">${t.topic}</div>
+      <div class="peak">峰值 ${t.peak}</div>
+      <div class="state ${stateClass}">${t.state}</div>
+      <div class="rev"><div class="rev-bar"><div style="width:${t.revivalScore}%"></div></div><div class="rev-sc">${t.revivalScore}</div></div>
+      <div class="reason">${t.reason}</div>
+    </div>`;
+  }).join("");
+}
+
+// === A4: Evolution ===
+function renderEvolution(){
+  const renderCol = (arr) => arr.map(e=>`
+    <div class="evo-item">
+      <div class="nm">${e.rule}</div>
+      <div class="meta"><span>${e.since}</span><span>${e.health}/100</span></div>
+      <div class="hb"><div style="width:${e.health}%"></div></div>
+      <div class="note">${e.note}</div>
+    </div>
+  `).join("");
+  $("#evo-still").innerHTML = renderCol(D.evolution.stillWorking);
+  $("#evo-fade").innerHTML = renderCol(D.evolution.fading);
+  $("#evo-reemerge").innerHTML = renderCol(D.evolution.reemerging);
+}
+
+// === A5: Opportunities ===
+function renderOpportunities(){
+  $("#opp-grid").innerHTML = D.opportunities.map(o=>`
+    <div class="opp-card">
+      <div class="id">${o.id}</div>
+      <h4>${o.title}</h4>
+      <div class="why">${o.why}</div>
+      <div class="grid">
+        <div><div class="k">适合平台</div><div class="v">${o.platforms.join(" / ")}</div></div>
+        <div><div class="k">推荐发布</div><div class="v">${o.bestTime}</div></div>
+        <div><div class="k">目标用户</div><div class="v">${o.audience}</div></div>
+        <div><div class="k">竞争度</div><div class="v">${o.competition}</div></div>
+      </div>
+      <div class="scores">
+        <div><div class="k">热度</div><div class="v">${o.heat}</div></div>
+        <div><div class="k">长期价值</div><div class="v">${o.longevity}</div></div>
+        <div><div class="k">Genome匹配</div><div class="v">${o.fitGenome}</div></div>
+      </div>
+    </div>
+  `).join("");
+}
+
+// === A6: Drafts ===
+let curDraft = 0;
+function renderDrafts(){
+  $("#draft-tabs").innerHTML = D.drafts.map((d,i)=>`<button data-i="${i}" class="${i===0?'active':''}">${d.version}</button>`).join("");
+  $$("#draft-tabs button").forEach(b=>b.addEventListener("click",()=>{
+    curDraft = parseInt(b.dataset.i);
+    $$("#draft-tabs button").forEach((x,i)=>x.classList.toggle("active",i===curDraft));
+    paintDraft();
+  }));
+  paintDraft();
+}
+function paintDraft(){
+  const d = D.drafts[curDraft];
+  $("#draft-doc").innerHTML = `
+    <div class="style-tag">${d.style}</div>
+    <h3>${d.title}</h3>
+    <div class="blk hook">${d.hook}</div>
+    <div class="blk">${d.body}</div>
+    <div class="blk end">${d.ending}</div>
+  `;
+}
+
+// === A7: Forecast ===
+function renderForecast(){
+  const f = D.forecast;
+  const maxP90 = Math.max(...f.metrics.map(m=>m.p90));
+  $("#forecast-metrics").innerHTML = f.metrics.map(m=>{
+    const w50 = (m.p50/maxP90)*100;
+    const w90 = (m.p90/maxP90)*100;
+    const wbase = (m.baseline/maxP90)*100;
+    return `<div class="metric-row">
+      <div class="nm">${m.name}</div>
+      <div class="bars">
+        <div class="b-p90" style="width:${w90}%"></div>
+        <div class="b-p50" style="width:${w50}%"></div>
+        <div class="b-base" style="width:${wbase}%"></div>
+      </div>
+      <div class="v50">${fmt(m.p50)}</div>
+      <div class="v90">P90 ${fmt(m.p90)}</div>
+    </div>`;
+  }).join("");
+
+  // Quality ring
+  drawRing("#quality-ring", f.qualityScore);
+
+  // Lifecycle curve
+  drawLifecycle("#lifecycle-curve", f.lifecycle);
+
+  $("#risk-list").innerHTML = f.riskFlags.map(r=>`<li>${r}</li>`).join("");
+  $("#ltv-text").textContent = f.longTermValue;
+  $("#confidence-text").textContent = `${(f.confidence*100).toFixed(0)}%`;
+}
+
+function drawRing(sel, score){
+  const el = $(sel); if(!el) return;
+  const r = 60, c = 2*Math.PI*r;
+  const off = c*(1-score/100);
+  el.innerHTML = `<svg viewBox="0 0 160 160" width="160" height="160">
+    <circle cx="80" cy="80" r="${r}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
+    <circle cx="80" cy="80" r="${r}" fill="none" stroke="url(#g1)" stroke-width="10" stroke-linecap="round"
+      stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 80 80)"/>
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C4F25C"/><stop offset="1" stop-color="#7DD3FC"/>
+    </linearGradient></defs>
+    <text x="80" y="78" text-anchor="middle" fill="#F4EFE6" font-family="Source Serif Pro" font-size="36">${score}</text>
+    <text x="80" y="102" text-anchor="middle" fill="#9BA199" font-family="JetBrains Mono" font-size="10" letter-spacing="2">QUALITY</text>
+  </svg>`;
+}
+
+function drawLifecycle(sel, data){
+  const el = $(sel); if(!el) return;
+  const W=420, H=180, P=24;
+  const maxX = Math.max(...data.map(d=>d.day));
+  const x = (d)=> P + (Math.log10(d+1)/Math.log10(maxX+1)) * (W-2*P);
+  const y = (h)=> H-P - (h/100)*(H-2*P);
+  const path = data.map((d,i)=>`${i?"L":"M"}${x(d.day).toFixed(1)},${y(d.heat).toFixed(1)}`).join(" ");
+  const area = `${path} L${x(maxX).toFixed(1)},${H-P} L${x(0).toFixed(1)},${H-P} Z`;
+  const dots = data.map(d=>`<circle cx="${x(d.day)}" cy="${y(d.heat)}" r="3" fill="#C4F25C"/>`).join("");
+  const labels = data.filter((_,i)=>[0,2,4,6,8].includes(i)).map(d=>
+    `<text x="${x(d.day)}" y="${H-6}" text-anchor="middle" fill="#6B7068" font-family="JetBrains Mono" font-size="9">D${d.day}</text>`
+  ).join("");
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}">
+    <path d="${area}" fill="rgba(196,242,92,0.12)"/>
+    <path d="${path}" fill="none" stroke="#C4F25C" stroke-width="2"/>
+    ${dots}${labels}
+  </svg>`;
+}
+
+// === Section nav ===
+function setupNav(){
+  $$(".topbar nav button").forEach(b=>{
+    b.addEventListener("click",()=>{
+      $$(".topbar nav button").forEach(x=>x.classList.remove("active"));
+      b.classList.add("active");
+      const t = $("#"+b.dataset.target);
+      if(t) t.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+  // intersection observer for nav highlight
+  const sections = $$(".section");
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        $$(".topbar nav button").forEach(b=>b.classList.toggle("active", b.dataset.target===id));
+      }
+    });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  sections.forEach(s=>io.observe(s));
+}
+
+// === Boot ===
+window.addEventListener("DOMContentLoaded", ()=>{
+  renderHero();
+  renderPipeline();
+  renderRepo();
+  renderGenome();
+  renderArchaeology();
+  renderEvolution();
+  renderOpportunities();
+  renderDrafts();
+  renderForecast();
+  setupNav();
+  $("#btn-play").addEventListener("click", play);
+  $("#btn-export").addEventListener("click", ()=>window.print());
+});
+
+</script>
+</body>
+</html>
